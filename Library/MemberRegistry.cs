@@ -14,6 +14,7 @@ public class MemberRegistry
     }
     private const int mapSize = 8;
     private RegistryNode[] Map { get; set; } = new RegistryNode[mapSize];
+    public static int Count {get; private set;} = 0;
 
     private MemberRegistry() { }
 
@@ -32,6 +33,7 @@ public class MemberRegistry
             node = node.Next;
 
         node.Next = new RegistryNode(member.Id, member);
+        Count++;
     }
 
     public static Member? Get(string id)

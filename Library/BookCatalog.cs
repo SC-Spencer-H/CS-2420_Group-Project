@@ -1,4 +1,4 @@
-using Library;
+namespace Library;
 
 public class BookCatalog
 {
@@ -21,9 +21,23 @@ public class BookCatalog
         Instance.Root = CatalogNode.Insert(Instance.Root, book);
     }
 
-    public static void RemoveBook(Book book)
+    public static void AddBook(int id, string title, string author)
     {
+        Instance.Root = CatalogNode.Insert(Instance.Root, new Book(id, title, author));
+    }
 
+    // public static void RemoveBook(Book book)
+    // {
+
+    // }
+
+    public static Book? GetBook(int id)
+    {
+        CatalogNode node = CatalogNode.FindNodeById(Instance.Root, null, id);
+        if (node == null)
+            return null;
+        Book book = node.Value;
+        return book;
     }
 
     public static List<Book> GetFullCatalog()
@@ -39,6 +53,26 @@ public class BookCatalog
         public CatalogNode Left { get; set; }
         public CatalogNode Right { get; set; }
         public int Height { get; set; } = 0;
+
+        public static CatalogNode? FindNodeById(CatalogNode node, CatalogNode? previous, int id)
+        {
+            if (node == null)
+                return null;
+            if (previous != null)
+            {
+                if (node.Value.Id > id && previous.Value.Id < id)
+                    return null;
+                if (node.Value.Id < id && previous.Value.Id > id)
+                    return null;
+            }
+            if (node.Value.Id == id)
+                return node;
+
+            if (node.Value.Id > id)
+                return FindNodeById(node.Left, node, id);
+            else
+                return FindNodeById(node.Right, node, id);
+        }
 
         private static int GetHeight(CatalogNode node)
         {
