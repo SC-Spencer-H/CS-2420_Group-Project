@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Main\\Main.csproj": {}
+    "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Main\\Main.csproj": {}
   },
   "projects": {
-    "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Library\\Library.csproj": {
+    "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Library\\Library.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Library\\Library.csproj",
+        "projectUniqueName": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Library\\Library.csproj",
         "projectName": "Library",
-        "projectPath": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Library\\Library.csproj",
-        "packagesPath": "C:\\Users\\school\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Library\\obj\\",
+        "projectPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Library\\Library.csproj",
+        "packagesPath": "C:\\Users\\trach\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Library\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\school\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\trach\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -26,6 +26,7 @@
         },
         "frameworks": {
           "net10.0": {
+            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {}
           }
@@ -40,10 +41,11 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "imports": [
             "net461",
@@ -61,7 +63,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -339,17 +341,17 @@
         }
       }
     },
-    "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Main\\Main.csproj": {
+    "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Main\\Main.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Main\\Main.csproj",
+        "projectUniqueName": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Main\\Main.csproj",
         "projectName": "Main",
-        "projectPath": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Main\\Main.csproj",
-        "packagesPath": "C:\\Users\\school\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Main\\obj\\",
+        "projectPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Main\\Main.csproj",
+        "packagesPath": "C:\\Users\\trach\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Main\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\school\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\trach\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -361,10 +363,11 @@
         },
         "frameworks": {
           "net10.0": {
+            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Tests\\Tests.csproj": {
-                "projectPath": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Tests\\Tests.csproj"
+              "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Tests\\Tests.csproj": {
+                "projectPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Tests\\Tests.csproj"
               }
             }
           }
@@ -379,10 +382,11 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "imports": [
             "net461",
@@ -400,7 +404,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -678,17 +682,17 @@
         }
       }
     },
-    "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Tests\\Tests.csproj": {
+    "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Tests\\Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Tests\\Tests.csproj",
+        "projectUniqueName": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Tests\\Tests.csproj",
         "projectName": "Tests",
-        "projectPath": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Tests\\Tests.csproj",
-        "packagesPath": "C:\\Users\\school\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Tests\\obj\\",
+        "projectPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Tests\\Tests.csproj",
+        "packagesPath": "C:\\Users\\trach\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Tests\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\school\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\trach\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -700,10 +704,11 @@
         },
         "frameworks": {
           "net10.0": {
+            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Library\\Library.csproj": {
-                "projectPath": "C:\\Users\\school\\Desktop\\School\\2026-FALL\\CS-2420\\CS-2420_Group-Project\\Library\\Library.csproj"
+              "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Library\\Library.csproj": {
+                "projectPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Library\\Library.csproj"
               }
             }
           }
@@ -718,10 +723,11 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
             "Microsoft.NET.Test.Sdk": {
@@ -757,7 +763,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.102/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
