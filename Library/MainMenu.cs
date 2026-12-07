@@ -131,6 +131,23 @@ public class MainMenu
 		string input;
 		bool valid;
 
+		Console.Write("Member ID: ");
+		string memberId;
+
+		do
+		{
+			memberId = Console.ReadLine();
+			valid = memberId != "";
+		} while (!valid);
+
+		Member? member = MemberRegistry.Get(memberId);
+
+		if (member == null)
+		{
+			Console.WriteLine("Member not found");
+			return;
+		}
+
 		Console.Write("Book ID: ");
 		int id;
 		do
@@ -139,11 +156,12 @@ public class MainMenu
 			valid = int.TryParse(input, out id);
 		} while (!valid);
 
-		Book book = BookCatalog.GetBook(id);
+		Book? book = BookCatalog.GetBook(id);
 		if (book == null)
 			Console.WriteLine("No book found");
 		else
 		{
+			member.RecentlyViewed.Push(book);
 			string bookString = $"{book.Id} {book.Title,-20} {book.Author,-15} {FormatAvailability(book)}";
 			Console.WriteLine(bookString);
 		}
@@ -186,15 +204,20 @@ public class MainMenu
 
 		if (book.BorrowedBy != null)
 		{
+			if (book.BorrowedBy == member.Id)
+			{
+				Console.WriteLine($"This book is already checked out by {member.Id}");
+				return;
+			}
+
 			book.Waitlist.AddToWaitlist(memberId);
-			Console.WriteLine("Book is currently checked out. You've been added to the waitlist.");
 			return;
 		}
 
 		book.BorrowedBy = memberId;
 		member.Borrowed.Add(bookId);
 		book.DueDay = Day + 14;
-		Console.WriteLine($"Book checked out. Due on day {Day + 14}");
+		Console.WriteLine($"Book checked out. Due on day {book.DueDay}");
 	}
 
 	private void Return()
@@ -217,11 +240,16 @@ public class MainMenu
 			return;
 		}
 
-		Member member = MemberRegistry.Get(book.BorrowedBy);
-		member.Borrowed.Remove(bookId);
-		if (book.Waitlist.Count != 0)
+		Member? member = MemberRegistry.Get(book.BorrowedBy);
+		if (member == null)
 		{
-			Member? nextInLine = book.Waitlist.RemoveFromWaitlist();
+			Console.WriteLine($"{bookId} is not checked out and cannot be returned");
+			return;
+		}
+		member.Borrowed.Remove(bookId);
+		Member? nextInLine = book.Waitlist.RemoveFromWaitlist();
+		if (nextInLine != null)
+		{
 			nextInLine.Borrowed.Add(bookId);
 			book.BorrowedBy = nextInLine.Id;
 			book.DueDay = Day + 14;
@@ -254,6 +282,8 @@ public class MainMenu
 			return;
 		}
 
+		Console.WriteLine("\n=== Borrowed Books ===");
+
 		if (member.Borrowed.Count == 0)
 		{
 			Console.WriteLine("No books currently checked out");
@@ -268,6 +298,22 @@ public class MainMenu
 			string bookString = $"{book.Id} {book.Title,-20} {book.Author,-15} {FormatAvailability(book)}";
 			Console.WriteLine(bookString);
 		}
+
+		Console.WriteLine("\n=== Recently Viewed ===");
+
+		if (member.RecentlyViewed.IsEmpty())
+		{
+			Console.WriteLine("No recently viewed books");
+		}
+		else
+		{
+			foreach (Book book in member.RecentlyViewed.GetAll())
+			{
+				string bookString = $"{book.Id} {book.Title,-20} {book.Author,-15}";
+				Console.WriteLine(bookString);
+			}
+		}
+
 	}
 
 	private void FullCatalog()
