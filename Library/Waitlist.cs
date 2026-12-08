@@ -34,7 +34,7 @@ public class Waitlist
 				Console.WriteLine("You have been added to the waitlist");
 				valid = true;
 			}
-			if (input == "n" || input == "N")
+			else if (input == "n" || input == "N")
 			{
 				Console.WriteLine("You will not be added to the waitlist.");
 				valid = true;
