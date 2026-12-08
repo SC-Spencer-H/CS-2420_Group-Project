@@ -7,25 +7,42 @@ public class Waitlist
 	{
 		get
 		{ return waitlist.Count; }
-		private set;
 	}
 
 	public void AddToWaitlist(string memberID)
 	{
 		Member? member = MemberRegistry.Get(memberID);
+		if (member == null)
+		{
+			Console.WriteLine($"{memberID} is not an existing library member.");
+			return;
+		}
 		if (waitlist.Contains(member))
 		{
 			Console.WriteLine($"{memberID} is already on this waitlist.");
+			return;
 		}
-		else if (member == null)
+		Console.WriteLine("Book is currently checked out. Would you like to be added to the waitlist.");
+		Console.WriteLine("(y/n)");
+		bool valid = false;
+		do
 		{
-			Console.WriteLine($"{memberID} is not an existing library member.");
-		}
-		else
-		{
-			waitlist.Enqueue(member);
-			Console.WriteLine("Book is currently checked out. You've been added to the waitlist.");
-		}
+			string input = Console.ReadLine();
+			if (input == "y" || input == "Y")
+			{
+				waitlist.Enqueue(member);
+				Console.WriteLine("You have been added to the waitlist");
+				valid = true;
+			}
+			if (input == "n" || input == "N")
+			{
+				Console.WriteLine("You will not be added to the waitlist.");
+				valid = true;
+			}
+			else Console.WriteLine("Invalid Input");
+		} while (!valid);
+
+
 	}
 	public Member? RemoveFromWaitlist()
 	{

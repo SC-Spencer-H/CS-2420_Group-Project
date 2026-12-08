@@ -9,7 +9,6 @@ public class MainMenu
 		while (Running)
 		{
 			PrintOptions();
-			OverdueReport();
 			while (true)
 			{
 				Console.Write("> ");
@@ -41,6 +40,7 @@ public class MainMenu
 					MenuOption.MyBooks => MyBooks,
 					MenuOption.FullCatalog => FullCatalog,
 					MenuOption.NextDay => NextDay,
+					MenuOption.OverdueReport => OverdueReport,
 				};
 
 				if (submenu == NextDay)
@@ -63,7 +63,7 @@ public class MainMenu
 	{
 		string options = @$"=== Library === (day {Day})
 1. Add book 2. Add member 3. Find book 4. Borrow 5. Return
-6. My books 7. Full catalog 8. Next day 0. Exit";
+6. My books 7. Full catalog 8. Next day 9. Overdue report 0. Exit";
 
 		Console.WriteLine(options);
 	}
@@ -83,6 +83,11 @@ public class MainMenu
 			input = Console.ReadLine();
 			valid = int.TryParse(input, out id);
 		} while (!valid);
+		if (BookCatalog.GetBook(id) != null)
+		{
+			Console.WriteLine("There is already a book with that ID.");
+			return;
+		}
 
 		Console.Write("Title: ");
 		do
@@ -257,7 +262,7 @@ public class MainMenu
 			nextInLine.Borrowed.Add(bookId);
 			book.BorrowedBy = nextInLine.Id;
 			book.DueDay = Day + 14;
-			Console.WriteLine($"Book was transfered to {nextInLine.Id}");
+			Console.WriteLine($"Book was transfered to {nextInLine.Id}. Due on day {book.DueDay}");
 		}
 		else
 		{
@@ -369,14 +374,14 @@ public class MainMenu
 	{
 		for (int i = 1; i < array.Count; i++)
 		{
-			int? temp = array[i].DueDay;
+			Book temp = array[i];
 			int j = i - 1;
-			while (j > -1 && temp < array[j].DueDay)
+			while (j >= 0 && temp.DueDay < array[j].DueDay)
 			{
 				array[j + 1] = array[j];
 				j--;
 			}
-			array[j + 1].DueDay = temp;
+			array[j + 1] = temp;
 		}
 	}
 
@@ -390,6 +395,7 @@ public class MainMenu
 		Return,
 		MyBooks,
 		FullCatalog,
-		NextDay
+		NextDay,
+		OverdueReport
 	}
 }

@@ -25,12 +25,6 @@ public class BookCatalog
 	{
 		Instance.Root = CatalogNode.Insert(Instance.Root, new Book(id, title, author));
 	}
-
-	// public static void RemoveBook(Book book)
-	// {
-
-	// }
-
 	public static Book? GetBook(int id)
 	{
 		CatalogNode? node = CatalogNode.FindNodeById(Instance.Root, id);
