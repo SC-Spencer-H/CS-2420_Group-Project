@@ -7,8 +7,8 @@ public class WaitlistTests
 	[Fact]
 	public void ReturnBook_TransfersBookToNextMember()
 	{
-		Member member1 = new("M1", "Alice");
-		Member member2 = new("M2", "Bob");
+		Member member1 = new("id1", "Alice");
+		Member member2 = new("id2", "Bob");
 
 		MemberRegistry.AddMember(member1);
 		MemberRegistry.AddMember(member2);

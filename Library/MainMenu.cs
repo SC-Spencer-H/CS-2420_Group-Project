@@ -9,7 +9,7 @@ public class MainMenu
 		while (Running)
 		{
 			PrintOptions();
-
+			OverdueReport();
 			while (true)
 			{
 				Console.Write("> ");
@@ -41,7 +41,6 @@ public class MainMenu
 					MenuOption.MyBooks => MyBooks,
 					MenuOption.FullCatalog => FullCatalog,
 					MenuOption.NextDay => NextDay,
-					MenuOption.OverdueReport => OverdueReport,
 				};
 
 				if (submenu == NextDay)
@@ -64,7 +63,7 @@ public class MainMenu
 	{
 		string options = @$"=== Library === (day {Day})
 1. Add book 2. Add member 3. Find book 4. Borrow 5. Return
-6. My books 7. Full catalog 8. Next day 9. Overdue report 0. Exit";
+6. My books 7. Full catalog 8. Next day 0. Exit";
 
 		Console.WriteLine(options);
 	}
@@ -206,7 +205,7 @@ public class MainMenu
 		{
 			if (book.BorrowedBy == member.Id)
 			{
-				Console.WriteLine($"This book is already checked out by {member.Id}");
+				Console.WriteLine($"{book.Id} is already checked out by you");
 				return;
 			}
 
@@ -237,6 +236,11 @@ public class MainMenu
 		if (book == null)
 		{
 			Console.WriteLine("Book not found");
+			return;
+		}
+		if (book.BorrowedBy == null)
+		{
+			Console.WriteLine($"{book.Id} is not currently checked out.");
 			return;
 		}
 
@@ -287,7 +291,6 @@ public class MainMenu
 		if (member.Borrowed.Count == 0)
 		{
 			Console.WriteLine("No books currently checked out");
-			return;
 		}
 
 		foreach (int bookId in member.Borrowed)
@@ -304,6 +307,7 @@ public class MainMenu
 		if (member.RecentlyViewed.IsEmpty())
 		{
 			Console.WriteLine("No recently viewed books");
+			return;
 		}
 		else
 		{
@@ -312,6 +316,7 @@ public class MainMenu
 				string bookString = $"{book.Id} {book.Title,-20} {book.Author,-15}";
 				Console.WriteLine(bookString);
 			}
+			return;
 		}
 
 	}
@@ -330,36 +335,23 @@ public class MainMenu
 
 	private void OverdueReport()
 	{
-		bool valid;
-
-		Console.Write("Member ID: ");
-		string memberId;
-		do
+		List<Book> books = new();
+		foreach (Book book in BookCatalog.GetFullCatalog())
 		{
-			memberId = Console.ReadLine();
-			valid = memberId != "";
-		} while (!valid);
-
-		Member? member = MemberRegistry.Get(memberId);
-		if (member == null)
-		{
-			Console.WriteLine("Member not found");
-			return;
-		}
-
-		Console.WriteLine("Overdue books:");
-		foreach (int bookId in member.Borrowed)
-		{
-			Book book = BookCatalog.GetBook(bookId);
-			if (book == null)
-				continue;
 			if (book.DueDay < Day)
 			{
-				string bookString = $"{book.Id} {book.Title,-20} {book.Author,-15} {FormatAvailability(book)}";
-				Console.WriteLine(bookString);
+				books.Add(book);
 			}
 		}
 
+		InsertionSort(books);
+
+		Console.WriteLine("Overdue books:");
+		if (books.Count == 0) Console.WriteLine("No overdue books.");
+		foreach (Book book in books)
+		{
+			Console.WriteLine($"{book.Id} {book.Title,-20} {book.Author,-15} {FormatAvailability(book)}");
+		}
 	}
 
 	private string FormatAvailability(Book book)
@@ -373,6 +365,21 @@ public class MainMenu
 			return $"Borrowed by {book.BorrowedBy}. Due on day {book.DueDay}";
 	}
 
+	static void InsertionSort(List<Book> array)
+	{
+		for (int i = 1; i < array.Count; i++)
+		{
+			int? temp = array[i].DueDay;
+			int j = i - 1;
+			while (j > -1 && temp < array[j].DueDay)
+			{
+				array[j + 1] = array[j];
+				j--;
+			}
+			array[j + 1].DueDay = temp;
+		}
+	}
+
 	public enum MenuOption
 	{
 		Exit,
@@ -383,7 +390,6 @@ public class MainMenu
 		Return,
 		MyBooks,
 		FullCatalog,
-		NextDay,
-		OverdueReport
+		NextDay
 	}
 }

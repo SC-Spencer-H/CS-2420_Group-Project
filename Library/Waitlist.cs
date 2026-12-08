@@ -3,7 +3,12 @@ namespace Library;
 public class Waitlist
 {
 	private Queue<Member> waitlist { get; set; } = [];
-	public int Count { get; private set; } = 0;
+	public int Count
+	{
+		get
+		{ return waitlist.Count; }
+		private set;
+	}
 
 	public void AddToWaitlist(string memberID)
 	{
@@ -20,14 +25,12 @@ public class Waitlist
 		{
 			waitlist.Enqueue(member);
 			Console.WriteLine("Book is currently checked out. You've been added to the waitlist.");
-			Count++;
 		}
 	}
 	public Member? RemoveFromWaitlist()
 	{
 		if (Count > 0)
 		{
-			Count--;
 			return waitlist.Dequeue();
 		}
 		else return null;

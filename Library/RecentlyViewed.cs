@@ -2,7 +2,7 @@ namespace Library;
 
 public class RecentlyViewed
 {
-	private Stack<Book> books { get; set; }
+	private Stack<Book> books { get; set; } = new();
 	public int Count()
 	{
 		return books.Count;
