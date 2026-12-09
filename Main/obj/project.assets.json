@@ -943,19 +943,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\trach\\.nuget\\packages\\": {}
+    "C:\\Users\\spencer.harston\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Main\\Main.csproj",
+      "projectUniqueName": "C:\\Users\\spencer.harston\\repos\\CS-2420\\CS-2420_Group-Project\\Main\\Main.csproj",
       "projectName": "Main",
-      "projectPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Main\\Main.csproj",
-      "packagesPath": "C:\\Users\\trach\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Main\\obj\\",
+      "projectPath": "C:\\Users\\spencer.harston\\repos\\CS-2420\\CS-2420_Group-Project\\Main\\Main.csproj",
+      "packagesPath": "C:\\Users\\spencer.harston\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\spencer.harston\\repos\\CS-2420\\CS-2420_Group-Project\\Main\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\trach\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\spencer.harston\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -963,6 +968,7 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -970,8 +976,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Tests\\Tests.csproj": {
-              "projectPath": "C:\\Users\\trach\\source\\repos\\CS-2420_Group-Project\\Tests\\Tests.csproj"
+            "C:\\Users\\spencer.harston\\repos\\CS-2420\\CS-2420_Group-Project\\Tests\\Tests.csproj": {
+              "projectPath": "C:\\Users\\spencer.harston\\repos\\CS-2420\\CS-2420_Group-Project\\Tests\\Tests.csproj"
             }
           }
         }
@@ -1008,7 +1014,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
