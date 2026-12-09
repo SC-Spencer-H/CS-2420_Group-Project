@@ -19,15 +19,19 @@ Library Checkout System
 
 ### AVL Tree
 - Books are stored in a balanced AVL tree for quick retrieval by ID
-- O()
+- O(log n) for search, insert, and delete, compared to O(n) for the worst case of an unbalanced plain BST
 ### Hash Map
 - Members are stored in a hash map for quick access and to prevent duplicates
+- O(1) on average for set and get thanks to hashing, as long as too many keys don't end up in the same bucket
 ### Stack
 - Recently viewed books are stored in a stack so members can see their history
+- O(1) push and pop when averaged over resizing
 ### Queue
 - Each book has a waitlist stored as a queue so waiting members can check out immediately after return
+- O(1) enqueue and dequeue as long as a pointer to the last item is stored
 ### Insertion Sort
 - The overdue report is sorted with insertion sort since it is short and already close to sorted
+- O(n) when nearly sorted, O(n^2) otherwise
 
 ## Division of Work
 
